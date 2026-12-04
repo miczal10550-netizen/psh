@@ -1,0 +1,22 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@11.18.0
+2 info using node@v20.20.2
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/container/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm rebuild better-sqlite3
+7 verbose argv "rebuild" "better-sqlite3"
+8 verbose logfile logs-max:10 dir:/home/container/.npm/_logs/2026-11-14T04_14_10_891Z-
+9 verbose logfile /home/container/.npm/_logs/2026-11-14T04_14_10_891Z-debug-0.log
+10 silly logfile start cleaning logs, removing 1 files
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:321388544 maxSize:80347136 maxEntrySize:40173568
+13 info run better-sqlite3@11.10.0 install node_modules/better-sqlite3 prebuild-install || node-gyp rebuild --release
+14 info run better-sqlite3@11.10.0 install { code: 0, signal: null }
+15 warn rebuild 1 package has install scripts not yet covered by allowScripts. Run `npm install-scripts ls` to review.
+16 verbose cwd /home/container
+17 verbose os Linux 6.12.113+deb13-amd64
+18 verbose node v20.20.2
+19 verbose npm  v11.18.0
+20 verbose exit 0
+21 info ok

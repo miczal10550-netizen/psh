@@ -1,0 +1,333 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@11.18.0
+2 info using node@v20.20.2
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/container/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm install
+7 verbose argv "install" "--ignore-scripts" "false"
+8 verbose logfile logs-max:10 dir:/home/container/.npm/_logs/2026-11-14T04_14_38_296Z-
+9 verbose logfile /home/container/.npm/_logs/2026-11-14T04_14_38_296Z-debug-0.log
+10 silly logfile start cleaning logs, removing 1 files
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:321388544 maxSize:80347136 maxEntrySize:40173568
+13 silly idealTree buildDeps
+14 silly reify moves {}
+15 silly audit bulk request {
+15 silly audit   '@asamuzakjp/css-color': [ '5.1.11' ],
+15 silly audit   '@asamuzakjp/dom-selector': [ '7.1.1' ],
+15 silly audit   '@asamuzakjp/generational-cache': [ '1.0.1' ],
+15 silly audit   '@asamuzakjp/nwsapi': [ '2.3.9' ],
+15 silly audit   '@bramus/specificity': [ '2.4.2' ],
+15 silly audit   '@csstools/color-helpers': [ '6.1.1' ],
+15 silly audit   '@csstools/css-calc': [ '3.3.0' ],
+15 silly audit   '@csstools/css-color-parser': [ '4.2.2' ],
+15 silly audit   '@csstools/css-parser-algorithms': [ '4.0.0' ],
+15 silly audit   '@csstools/css-syntax-patches-for-csstree': [ '1.1.12' ],
+15 silly audit   '@csstools/css-tokenizer': [ '4.0.0' ],
+15 silly audit   '@exodus/bytes': [ '1.15.1' ],
+15 silly audit   accepts: [ '1.3.8' ],
+15 silly audit   'array-flatten': [ '1.1.1' ],
+15 silly audit   'base64-js': [ '1.5.1' ],
+15 silly audit   'better-sqlite3': [ '11.10.0' ],
+15 silly audit   'bidi-js': [ '1.0.3' ],
+15 silly audit   bindings: [ '1.5.0' ],
+15 silly audit   bl: [ '4.1.0' ],
+15 silly audit   'body-parser': [ '1.20.6' ],
+15 silly audit   buffer: [ '5.7.1' ],
+15 silly audit   bytes: [ '3.1.2' ],
+15 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+15 silly audit   'call-bound': [ '1.0.4' ],
+15 silly audit   chownr: [ '1.1.4' ],
+15 silly audit   'content-disposition': [ '0.5.4' ],
+15 silly audit   'content-type': [ '1.0.5' ],
+15 silly audit   cookie: [ '0.7.2' ],
+15 silly audit   'cookie-parser': [ '1.4.7' ],
+15 silly audit   'cookie-signature': [ '1.0.6' ],
+15 silly audit   'css-tree': [ '3.2.1' ],
+15 silly audit   'data-urls': [ '7.0.0' ],
+15 silly audit   debug: [ '2.6.9' ],
+15 silly audit   'decimal.js': [ '10.6.0' ],
+15 silly audit   'decompress-response': [ '6.0.0' ],
+15 silly audit   'deep-extend': [ '0.6.0' ],
+15 silly audit   depd: [ '2.0.0' ],
+15 silly audit   destroy: [ '1.2.0' ],
+15 silly audit   'detect-libc': [ '2.1.2' ],
+15 silly audit   'dunder-proto': [ '1.0.1' ],
+15 silly audit   'ee-first': [ '1.1.1' ],
+15 silly audit   encodeurl: [ '2.0.0' ],
+15 silly audit   'end-of-stream': [ '1.4.5' ],
+15 silly audit   entities: [ '8.0.0' ],
+15 silly audit   'es-define-property': [ '1.0.1' ],
+15 silly audit   'es-errors': [ '1.3.0' ],
+15 silly audit   'es-object-atoms': [ '1.1.2' ],
+15 silly audit   'escape-html': [ '1.0.3' ],
+15 silly audit   etag: [ '1.8.1' ],
+15 silly audit   'expand-template': [ '2.0.3' ],
+15 silly audit   express: [ '4.22.2' ],
+15 silly audit   'file-uri-to-path': [ '1.0.0' ],
+15 silly audit   finalhandler: [ '1.3.2' ],
+15 silly audit   forwarded: [ '0.2.0' ],
+15 silly audit   fresh: [ '0.5.2' ],
+15 silly audit   'fs-constants': [ '1.0.0' ],
+15 silly audit   'function-bind': [ '1.1.2' ],
+15 silly audit   'get-intrinsic': [ '1.3.0' ],
+15 silly audit   'get-proto': [ '1.0.1' ],
+15 silly audit   'github-from-package': [ '0.0.0' ],
+15 silly audit   gopd: [ '1.2.0' ],
+15 silly audit   'has-symbols': [ '1.1.0' ],
+15 silly audit   hasown: [ '2.0.4' ],
+15 silly audit   'html-encoding-sniffer': [ '6.0.0' ],
+15 silly audit   'http-errors': [ '2.0.1' ],
+15 silly audit   'iconv-lite': [ '0.4.24' ],
+15 silly audit   ieee754: [ '1.2.1' ],
+15 silly audit   inherits: [ '2.0.4' ],
+15 silly audit   ini: [ '1.3.8' ],
+15 silly audit   'ipaddr.js': [ '1.9.1' ],
+15 silly audit   'is-potential-custom-element-name': [ '1.0.1' ],
+15 silly audit   jsdom: [ '29.1.1' ],
+15 silly audit   'lru-cache': [ '11.5.2' ],
+15 silly audit   'math-intrinsics': [ '1.1.0' ],
+15 silly audit   'mdn-data': [ '2.27.1' ],
+15 silly audit   'media-typer': [ '0.3.0' ],
+15 silly audit   'merge-descriptors': [ '1.0.3' ],
+15 silly audit   methods: [ '1.1.2' ],
+15 silly audit   mime: [ '1.6.0' ],
+15 silly audit   'mime-db': [ '1.52.0' ],
+15 silly audit   'mime-types': [ '2.1.35' ],
+15 silly audit   'mimic-response': [ '3.1.0' ],
+15 silly audit   minimist: [ '1.2.8' ],
+15 silly audit   'mkdirp-classic': [ '0.5.3' ],
+15 silly audit   ms: [ '2.0.0', '2.1.3' ],
+15 silly audit   'napi-build-utils': [ '2.0.0' ],
+15 silly audit   negotiator: [ '0.6.3' ],
+15 silly audit   'node-abi': [ '3.96.0' ],
+15 silly audit   'object-inspect': [ '1.13.4' ],
+15 silly audit   'on-finished': [ '2.4.1' ],
+15 silly audit   once: [ '1.4.0' ],
+15 silly audit   parse5: [ '8.0.1' ],
+15 silly audit   parseurl: [ '1.3.3' ],
+15 silly audit   'path-to-regexp': [ '0.1.13' ],
+15 silly audit   'prebuild-install': [ '7.1.3' ],
+15 silly audit   'proxy-addr': [ '2.0.7' ],
+15 silly audit   pump: [ '3.0.4' ],
+15 silly audit   punycode: [ '2.3.1' ],
+15 silly audit   qs: [ '6.15.3' ],
+15 silly audit   'range-parser': [ '1.2.1' ],
+15 silly audit   'raw-body': [ '2.5.3' ],
+15 silly audit   rc: [ '1.2.8' ],
+15 silly audit   'readable-stream': [ '3.6.2' ],
+15 silly audit   'require-from-string': [ '2.0.2' ],
+15 silly audit   'safe-buffer': [ '5.2.1' ],
+15 silly audit   'safer-buffer': [ '2.1.2' ],
+15 silly audit   saxes: [ '6.0.0' ],
+15 silly audit   semver: [ '7.8.5' ],
+15 silly audit   send: [ '0.19.2' ],
+15 silly audit   'serve-static': [ '1.16.3' ],
+15 silly audit   setprototypeof: [ '1.2.0' ],
+15 silly audit   'side-channel': [ '1.1.1' ],
+15 silly audit   'side-channel-list': [ '1.0.1' ],
+15 silly audit   'side-channel-map': [ '1.0.1' ],
+15 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+15 silly audit   'simple-concat': [ '1.0.1' ],
+15 silly audit   'simple-get': [ '4.0.1' ],
+15 silly audit   'source-map-js': [ '1.2.1' ],
+15 silly audit   statuses: [ '2.0.2' ],
+15 silly audit   string_decoder: [ '1.3.0' ],
+15 silly audit   'strip-json-comments': [ '2.0.1' ],
+15 silly audit   'symbol-tree': [ '3.2.4' ],
+15 silly audit   'tar-fs': [ '2.1.5' ],
+15 silly audit   'tar-stream': [ '2.2.0' ],
+15 silly audit   tldts: [ '7.4.11' ],
+15 silly audit   'tldts-core': [ '7.4.11' ],
+15 silly audit   toidentifier: [ '1.0.1' ],
+15 silly audit   'tough-cookie': [ '6.0.2' ],
+15 silly audit   tr46: [ '6.0.0' ],
+15 silly audit   'tunnel-agent': [ '0.6.0' ],
+15 silly audit   'type-is': [ '1.6.18' ],
+15 silly audit   undici: [ '7.29.1' ],
+15 silly audit   unpipe: [ '1.0.0' ],
+15 silly audit   'util-deprecate': [ '1.0.2' ],
+15 silly audit   'utils-merge': [ '1.0.1' ],
+15 silly audit   vary: [ '1.1.2' ],
+15 silly audit   'w3c-xmlserializer': [ '5.0.0' ],
+15 silly audit   'webidl-conversions': [ '8.0.1' ],
+15 silly audit   'whatwg-mimetype': [ '5.0.0' ],
+15 silly audit   'whatwg-url': [ '16.0.1' ],
+15 silly audit   wrappy: [ '1.0.2' ],
+15 silly audit   'xml-name-validator': [ '5.0.0' ],
+15 silly audit   xmlchars: [ '2.2.0' ]
+15 silly audit }
+16 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 1182ms
+17 silly audit report {
+17 silly audit report   'body-parser': [
+17 silly audit report     {
+17 silly audit report       id: 1243073,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-27r3-jxmh-p828',
+17 silly audit report       title: 'body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body',
+17 silly audit report       severity: 'high',
+17 silly audit report       vulnerable_versions: '<1.20.9',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     }
+17 silly audit report   ],
+17 silly audit report   'proxy-addr': [
+17 silly audit report     {
+17 silly audit report       id: 1241210,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-jqcg-44mw-7w3h',
+17 silly audit report       title: 'proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet',
+17 silly audit report       severity: 'critical',
+17 silly audit report       vulnerable_versions: '>=1.1.0 <2.0.8',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     }
+17 silly audit report   ],
+17 silly audit report   qs: [
+17 silly audit report     {
+17 silly audit report       id: 1158506,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-x5fp-wj9c-mxmx',
+17 silly audit report       title: 'qs array-limit bypass via bracket-key comma parsing',
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '>=6.14.2 <=6.15.3',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1158507,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-4mjr-xmp4-gh2g',
+17 silly audit report       title: 'qs: Denial of Service via Attacker Controlled isBuffer',
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '>=2.2.5 <6.16.0',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1243687,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-6pq8-jhm2-2vcw',
+17 silly audit report       title: "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '>=6.7.0 <=6.16.0',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     }
+17 silly audit report   ],
+17 silly audit report   'source-map-js': [
+17 silly audit report     {
+17 silly audit report       id: 1241209,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-68fv-2mgg-jv7q',
+17 silly audit report       title: 'source-map-js allows event-loop denial of service through indexed source-map section offsets',
+17 silly audit report       severity: 'high',
+17 silly audit report       vulnerable_versions: '>=1.0.0 <1.2.2',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     }
+17 silly audit report   ],
+17 silly audit report   undici: [
+17 silly audit report     {
+17 silly audit report       id: 1243078,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-4qv8-2p9j-2685',
+17 silly audit report       title: 'undici vulnerable to Denial of Service via unbounded memory in the EventSource parser',
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '>=7.0.0 <7.30.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1243081,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-f72v-6w45-q472',
+17 silly audit report       title: 'undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens',
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '>=7.15.0 <7.30.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1243113,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-xjj6-f33q-929c',
+17 silly audit report       title: 'undici vulnerable to Denial of Service via unhandled error on excessive content-encodings',
+17 silly audit report       severity: 'high',
+17 silly audit report       vulnerable_versions: '>=7.18.0 <7.30.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1243473,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-4w7w-5xrc-9h26',
+17 silly audit report       title: 'undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects',
+17 silly audit report       severity: 'high',
+17 silly audit report       vulnerable_versions: '>=7.0.0 <7.30.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1243475,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-2m5v-pch6-74hx',
+17 silly audit report       title: 'undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent',
+17 silly audit report       severity: 'high',
+17 silly audit report       vulnerable_versions: '>=7.0.0 <7.30.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1243478,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-qrxm-fqhp-jwvm',
+17 silly audit report       title: 'undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation',
+17 silly audit report       severity: 'high',
+17 silly audit report       vulnerable_versions: '>=7.0.0 <7.30.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1243481,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-9fm3-97px-rjf6',
+17 silly audit report       title: 'undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering',
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '>=7.0.0 <7.30.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     },
+17 silly audit report     {
+17 silly audit report       id: 1243484,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-55wc-3pg8-jfw6',
+17 silly audit report       title: 'undici vulnerable to Denial of Service via unhandled exception in the decompress interceptor',
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '>=7.15.0 <7.30.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     }
+17 silly audit report   ]
+17 silly audit report }
+18 silly packumentCache corgi:https://registry.npmjs.org/body-parser cache-miss
+19 silly packumentCache corgi:https://registry.npmjs.org/proxy-addr cache-miss
+20 silly packumentCache corgi:https://registry.npmjs.org/qs cache-miss
+21 silly packumentCache corgi:https://registry.npmjs.org/source-map-js cache-miss
+22 silly packumentCache corgi:https://registry.npmjs.org/undici cache-miss
+23 http cache https://registry.npmjs.org/proxy-addr 183ms (cache hit)
+24 silly packumentCache corgi:https://registry.npmjs.org/proxy-addr set size:24608 disposed:false
+25 http cache https://registry.npmjs.org/undici 183ms (cache hit)
+26 silly packumentCache corgi:https://registry.npmjs.org/undici set size:478726 disposed:false
+27 http cache https://registry.npmjs.org/source-map-js 283ms (cache hit)
+28 silly packumentCache corgi:https://registry.npmjs.org/source-map-js set size:8534 disposed:false
+29 http cache https://registry.npmjs.org/body-parser 302ms (cache hit)
+30 silly packumentCache corgi:https://registry.npmjs.org/body-parser set size:84904 disposed:false
+31 http cache https://registry.npmjs.org/qs 313ms (cache hit)
+32 silly packumentCache corgi:https://registry.npmjs.org/qs set size:160704 disposed:false
+33 silly packumentCache corgi:https://registry.npmjs.org/express cache-miss
+34 http cache https://registry.npmjs.org/express 75ms (cache hit)
+35 silly packumentCache corgi:https://registry.npmjs.org/express set size:342878 disposed:false
+36 silly packumentCache corgi:https://registry.npmjs.org/css-tree cache-miss
+37 http cache https://registry.npmjs.org/css-tree 29ms (cache hit)
+38 silly packumentCache corgi:https://registry.npmjs.org/css-tree set size:71902 disposed:false
+39 silly packumentCache corgi:https://registry.npmjs.org/jsdom cache-miss
+40 http cache https://registry.npmjs.org/jsdom 26ms (cache hit)
+41 silly packumentCache corgi:https://registry.npmjs.org/jsdom set size:399757 disposed:false
+42 warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+42 warn allow-scripts   better-sqlite3@11.10.0 (install: node-gyp rebuild)
+42 warn allow-scripts
+42 warn allow-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+43 verbose cwd /home/container
+44 verbose os Linux 6.12.113+deb13-amd64
+45 verbose node v20.20.2
+46 verbose npm  v11.18.0
+47 verbose exit 0
+48 info ok
