@@ -1,0 +1,101 @@
+/* The control-panel look for the staff console. */
+
+.console-body {
+  --accent: #5b82f7;
+  --accent-dim: color-mix(in srgb, var(--accent) 17%, transparent);
+  --act: #3559d9;          /* white on it is 6.0:1 */
+  --act-hover: #4168ea;    /* 4.9:1 */
+  --act-down: #2c4bbd;
+  --act-line: #2a47b4;
+  --side: color-mix(in srgb, var(--panel) 62%, var(--bg));
+  --raised: var(--head);
+  --r: 5px; --r2: 6px;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 12px 28px -20px rgba(0, 0, 0, .9);
+}
+[data-theme="light"] .console-body { --accent: #3559d9; --card-shadow: 0 1px 2px rgba(18, 23, 34, .08), 0 10px 24px -18px rgba(18, 23, 34, .3); }
+
+/* ---- the list of sections: plain rows, no tinted tiles; the open one is marked by a bar ---- */
+@media (min-width: 861px) {
+  :root .console-body .sidenav button { min-height: 36px; padding: 6px 10px; border-radius: 4px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); }
+  :root .console-body .sidenav button:hover { background: var(--panel-2); color: var(--ink); }
+  :root .console-body .sidenav button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); box-shadow: inset 3px 0 0 var(--accent); color: var(--ink); font-weight: 650; }
+  :root .console-body .sidefold .tag, :root .console-body .sidegroup > .sidefold > .tag { font: 650 12px/1 var(--mono); letter-spacing: .09em; color: var(--ink-3); }
+  :root .console-body .sidegroup { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft); }
+  :root .console-body .sidefind { border-radius: 5px; }
+}
+/* the picture beside each section: drawn in the text color, not on a colored tile */
+@media (min-width: 861px) {
+  :root .console-body .sidenav button .sn-ic { width: 22px; height: 22px; background: none; border-radius: 0; }
+  :root .console-body .sidenav button .sn-ic .icon { width: 18px; height: 18px; color: var(--ink-3); }
+  :root .console-body .sidenav button:hover .sn-ic .icon { color: var(--ink); }
+  :root .console-body .sidenav button[aria-current="true"] .sn-ic { background: none; }
+  :root .console-body .sidenav button[aria-current="true"] .sn-ic .icon { color: var(--accent); }
+  :root .console-body .sidefold .tag::before { display: none; }
+}
+
+/* ---- the heading of a section: a bar of its own ---- */
+@media (min-width: 781px) {
+  :root .console-body .view > header.pagehead { padding: 14px 18px; margin-bottom: 20px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r2); box-shadow: var(--card-shadow); align-items: center; }
+  :root .console-body .pagehead .ph-crumb { margin-bottom: 8px; font: 650 12px/1 var(--mono); letter-spacing: .09em; }
+  :root .console-body .pagehead .ph-ic { width: 38px; height: 38px; border-radius: 6px; }
+  :root .console-body .pagehead .ph-ic .icon { width: 20px; height: 20px; }
+  :root .console-body .view > header.pagehead h1 { font-size: 22px; letter-spacing: -.005em; }
+  :root .console-body #view[data-view="chat"] > header.pagehead { padding: 0; background: none; border: 0; box-shadow: none; }
+}
+
+/* ---- cards ---- */
+:root .console-body .view .panel { border-radius: var(--r2); }
+:root .console-body .view .panel > .panel-head { min-height: 48px; padding: 10px 16px; }
+:root .console-body .view .panel > .panel-head h2 { font-size: 15.5px; font-weight: 650; }
+:root .console-body .view .panel > .panel-head h2::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 2px; background: var(--accent); vertical-align: 1px; }
+
+/* ---- labelled values: a ruled list, the label in the mono face ---- */
+:root .console-body .kv .kvrow { border-bottom: 1px solid var(--line-soft); }
+:root .console-body .kv .kvrow .k { font: 600 12.5px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ---- buttons and boxes ---- */
+:root .console-body :is(.view, .modal) :is(button:not([class]), .btn, .btn-primary, .btn-quiet, .btn-danger) { border-radius: 5px; }
+:root .console-body :is(.view, .modal) .btn-sm { border-radius: 4px; }
+:root .console-body .seg, :root .console-body :is(.vw-tabs, .nt-tabs, .vw-ranges) { border-radius: 6px; }
+
+/* ---- the members column ---- */
+@media (min-width: 1241px) { :root .console-body .panel.memberbar { border-radius: 0; } }
+
+/* ---- the "Beta UI" button keeps clear of the list of sections ---- */
+.console-body .ui-beta-mark { bottom: 10px; }
+@media (min-width: 861px) { .console-body .sidegroup:last-child { padding-bottom: 56px; border-bottom: 0; } }
+
+/* ---- lists that are tables: a head row, then ruled rows in the same columns ---- */
+.dt-head { display: grid; align-items: center; gap: 0 14px; min-height: 38px; padding: 0 14px; background: var(--head); border: 1px solid var(--line); border-radius: var(--r2) var(--r2) 0 0; font: 650 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.dt-head[hidden] { display: none; }
+.dt-head + .dt { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--r2) var(--r2); background: var(--panel); overflow: hidden; }
+
+/* accounts: picture, username, email, role */
+.dt-head.dt-accts, :root .console-body .acct-grid.dt > .acct-card { grid-template-columns: 34px minmax(120px, 1fr) minmax(160px, 1.5fr) minmax(90px, .7fr); }
+:root .console-body .acct-grid.dt { display: block; gap: 0; }
+:root .console-body .acct-grid.dt > .acct-card { display: grid; align-items: center; gap: 0 14px; width: 100%; min-height: 50px; padding: 7px 14px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; box-shadow: none; }
+:root .console-body .acct-grid.dt > .acct-card:last-child { border-bottom: 0; }
+:root .console-body .acct-grid.dt > .acct-card:nth-child(even) { background: color-mix(in srgb, var(--panel-2) 45%, transparent); }
+:root .console-body .acct-grid.dt > .acct-card:hover, :root .console-body .acct-grid.dt > .acct-card:focus-visible { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+:root .console-body .acct-grid.dt > .acct-card .avatar { width: 32px; height: 32px; font-size: 13px; margin: 0; }
+:root .console-body .acct-grid.dt > .acct-card > span:not(.avatar) { display: block; justify-self: stretch; width: auto; min-width: 0; margin: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; }
+:root .console-body .acct-grid.dt > .acct-card .acct-card-user { color: var(--ink-2); font-family: var(--mono); font-size: 13.5px; }
+:root .console-body .acct-grid.dt > .acct-card > span.acct-card-role { justify-self: start; width: auto; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel-2); font: 650 12.5px/1.3 var(--sans); color: var(--ink-2); }
+@media (max-width: 700px) {
+  .dt-head.dt-accts, :root .console-body .acct-grid.dt > .acct-card { grid-template-columns: 34px minmax(0, 1fr) auto; }
+  .dt-head.dt-accts span:nth-child(3), :root .console-body .acct-grid.dt > .acct-card > span.acct-card-user { display: none; }
+}
+
+/* staff and roles: the head sits on the list they already are */
+.dt-head.dt-people { grid-template-columns: 40px 1fr 20px; }
+.dt-head.dt-roles { grid-template-columns: 14px 14px 1fr 20px; }
+:root .console-body .dt-head + .people-list.dt, :root .console-body .dt-head + .rolelist.dt { margin-top: 0; }
+:root .console-body .people-list.dt > .people-row, :root .console-body .rolelist.dt > .rolecard { border-radius: 0; }
+
+:root .console-body .rolelist.dt, :root .console-body .people-list.dt { display: block; gap: 0; padding: 0; }
+:root .console-body .rolelist.dt > .rolecard, :root .console-body .people-list.dt > .people-row { margin: 0; border: 0; border-bottom: 1px solid var(--line-soft); box-shadow: none; }
+:root .console-body .rolelist.dt > .rolecard:last-child, :root .console-body .people-list.dt > .people-row:last-child { border-bottom: 0; }
+:root .console-body .rolelist.dt > .rolecard[aria-current="true"], :root .console-body .people-list.dt > .people-row[aria-current="true"] { background: color-mix(in srgb, var(--accent) 15%, var(--panel)); box-shadow: inset 3px 0 0 var(--accent); }
+
+/* the arrow on a list is drawn once, at its right edge, in both themes */
+:root .console-body select:not([multiple]) { background-repeat: no-repeat; background-position: right 9px center; background-size: 16px 16px; }
