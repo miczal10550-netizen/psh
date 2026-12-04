@@ -1,0 +1,66 @@
+/* The password door. */
+
+.gate { flex: 1; display: grid; place-items: center; padding: 28px 20px 40px; }
+.gate-card { width: min(430px, 100%); text-align: center; }
+
+.gate-mark { font-size: clamp(46px, 9vw, 78px); font-weight: 700; letter-spacing: -.05em; margin: 0; line-height: 1; }
+.gate-sub { margin: 10px 0 34px; color: rgba(255, 255, 255, .68); font-size: 14.5px; }
+
+.gate form { display: grid; gap: 12px; }
+.gate input[type="password"], .gate input[type="text"] {
+  background: rgba(0, 0, 0, .26); border: 1px solid rgba(255, 255, 255, .26); color: #fff;
+  text-align: center; font-family: var(--mono); font-size: 16px; letter-spacing: .06em; padding: 14px;
+  border-radius: 7px; width: 100%;
+}
+.gate input::placeholder { color: rgba(255, 255, 255, .38); letter-spacing: .2em; }
+.gate input:focus { border-color: #fff; outline: none; background: rgba(0, 0, 0, .34); }
+
+.gate .go {
+  background: #fff; color: #0d3a26; border: 0; font-weight: 650; font-size: 15px;
+  padding: 13px; border-radius: 7px; justify-content: center; width: 100%;
+}
+.gate .go:hover { background: rgba(255, 255, 255, .9); }
+.gate .go:disabled { opacity: .55; }
+
+.gate .keep { justify-content: center; color: rgba(255, 255, 255, .74); font-size: 13px; margin-top: 2px; }
+.gate .keep input { accent-color: #fff; }
+.gate .keep b { color: #fff; display: inline; }
+
+.gate .err {
+  background: rgba(0, 0, 0, .3); border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 6px; padding: 10px 13px; font-size: 13.5px; color: #fff;
+}
+
+.gate .reveal {
+  background: none; border: 0; color: rgba(255, 255, 255, .6); font-size: 12px;
+  padding: 4px; margin-top: -4px; justify-content: center;
+}
+.gate .reveal:hover { color: #fff; background: none; }
+
+
+/* Until the notice has been dismissed the whole form is inert -- not just
+   covered up, actually disabled, so nothing can be typed or tabbed into. */
+.gate form.locked { opacity: .45; pointer-events: none; }
+.gate form.locked input, .gate form.locked button { cursor: not-allowed; }
+.gate .gate-foot.locked { opacity: .45; pointer-events: none; }
+
+.gate-foot { margin-top: 22px; }
+.gate-foot .doclink { color: rgba(255, 255, 255, .72); }
+.gate-foot .doclink:hover { color: #fff; }
+
+/* --- readability: the secondary text on this page was 60-74% white on the
+   green, which measured about 3:1. ---------------------------------------- */
+.gate-sub { color: rgba(255, 255, 255, .92); font-size: 15.5px; line-height: 1.5; }
+.gate input::placeholder { color: rgba(255, 255, 255, .7); letter-spacing: .08em; }
+.gate .keep { color: rgba(255, 255, 255, .92); font-size: 14.5px; }
+.gate .reveal { color: rgba(255, 255, 255, .9); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.gate .err { font-size: 15px; background: rgba(0, 0, 0, .4); }
+.gate-foot .doclink { color: rgba(255, 255, 255, .92); font-size: 14.5px; }
+
+/* === phones === */
+.gate { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+@media (max-width: 620px) {
+  .gate { padding: 20px 16px calc(28px + env(safe-area-inset-bottom)); place-items: start center; padding-top: 12vh; }
+  .gate .go { padding: 15px; font-size: 16px; }
+  .gate .keep { padding: 6px 0; }
+}

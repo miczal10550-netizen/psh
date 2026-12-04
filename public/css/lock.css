@@ -1,0 +1,49 @@
+/* The lock page (an emergency staff lockout, seen by the owner). A lock in a
+   circle and nothing that says how it opens. On a phone the circle is most of
+   the screen's width, because it is what gets held. */
+.lockpage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; min-height: calc(100dvh - 120px); display: grid; place-items: center; align-content: center; gap: 28px; padding: 24px 20px 48px; }
+
+.lk-circle {
+  position: relative; display: grid; place-items: center;
+  width: 150px; height: 150px; min-height: 0; padding: 0; border-radius: 50%;
+  background: var(--panel); border: 2px solid var(--line); color: var(--ink);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; cursor: default;
+}
+.lk-circle:hover { background: var(--panel); border-color: var(--line); }
+.lk-circle .icon { width: 62px; height: 62px; stroke-width: 1.5; pointer-events: none; }
+/* While it is held, a ring closes round it over the fifteen seconds. */
+.lk-ring { position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--ink) var(--turn, 0deg), transparent 0); /* mobile-ok */
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+@property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.lk-circle.holding .lk-ring { animation: lk-close 15s linear forwards; }
+.lk-circle.held .lk-ring { --turn: 360deg; }
+@keyframes lk-close { from { --turn: 0deg; } to { --turn: 360deg; } }
+.lk-circle.no { animation: lk-no .35s ease; }
+@keyframes lk-no { 20% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 80% { transform: translateX(-4px); } }
+
+.lk-swipe { display: grid; justify-items: center; gap: 4px; font-size: 18px; font-weight: 600; color: var(--ink); animation: lk-rise 1.3s ease-in-out infinite; }
+.lk-swipe .icon { width: 30px; height: 30px; transform: rotate(-90deg); }
+@keyframes lk-rise { 50% { transform: translateY(-10px); } }
+
+.lk-form { display: grid; justify-items: center; gap: 14px; width: min(300px, 100%); }
+.lk-small { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); }
+.lk-small .icon { width: 28px; height: 28px; }
+.lk-code { text-align: center; font: 600 26px var(--mono); letter-spacing: .3em; min-height: 58px; border-radius: 12px; }
+.lk-go { width: 100%; justify-content: center; min-height: 52px; font-size: 17px; border-radius: 12px; }
+.lk-err { margin: 0; font-size: 15px; font-weight: 600; color: var(--bad); }
+
+.modal.lk-warn { width: min(440px, 100%); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
+.modal.lk-warn h3 { font-size: 19px; }
+.modal.lk-warn p { font-size: 15.5px; line-height: 1.55; color: var(--ink); }
+.modal.lk-warn .modal-actions { justify-content: stretch; }
+.lk-all { flex: 1; justify-content: center; min-height: 52px; font-size: 17px; font-weight: 700; background: #c62828; border-color: #c62828; color: #fff; border-radius: 12px; }
+.lk-all:hover { background: #b71c1c; border-color: #b71c1c; color: #fff; }
+
+/* A phone: the circle is huge. */
+@media (max-width: 780px), (pointer: coarse) {
+  .lk-circle { width: min(72vw, 300px); height: min(72vw, 300px); border-width: 3px; }
+  .lk-circle .icon { width: 42%; height: 42%; }
+  .lk-ring { inset: -3px; }
+}
+@media (prefers-reduced-motion: reduce) { .lk-swipe, .lk-circle.no { animation: none; } }

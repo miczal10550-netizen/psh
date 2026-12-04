@@ -1,0 +1,307 @@
+/* ---------------------------------------------------------------------------
+   The color the whole screen turns, and the full-screen countdown that sits
+   on top of it. Green while there is plenty of time, warmer as it runs out.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Each of these was lighter. White on the old green measured 5.4:1 and the
+     labels at 62% white measured 3.1:1 -- hard on the eyes across a room.
+     These put white at 7:1 or better and the labels (90% white) at 6:1. */
+  --flood-normal:  #0b6338;   /* plenty of time      white 7.4:1 */
+  --flood-ten:     #854804;   /* 10 minutes left     white 7.1:1 */
+  --flood-five:    #9a350a;   /* 5 minutes left      white 7.3:1 */
+  --flood-one:     #961b1e;   /* 1 minute left       white 8.5:1 */
+  --flood-off:     #123a2a;   /* out of school */
+  --flood: var(--flood-normal);
+}
+
+body.flood {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--flood);
+  color: #fff;
+  transition: background-color .7s ease;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+body.flood.scrolls { overflow: auto; }
+
+/* Screens are lit differently across a room, so the flood gets a slight
+   vignette to stop it reading as a flat block of paint. */
+body.flood::before {
+  content: ''; position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.05), transparent 62%),
+              radial-gradient(100% 80% at 50% 120%, rgba(0,0,0,.30), transparent 60%);
+}
+/* Page content is lifted above the vignette. Overlays are excluded on purpose:
+   they are fixed to the viewport and own their own stacking, and this rule
+   out-specifies them -- forcing position:relative would drop them out of the
+   overlay and into the flow, below the page. */
+body.flood > *:not(.notice-back):not(.modal-back):not(.wn-back):not(#toasts):not(.tabbar):not(.appscroll):not(.drawer-back):not(.pullrefresh):not(.usermenu):not(.ctxmenu):not(.emojipicker):not(.notifyask):not(#previewbar) {
+  position: relative;
+  z-index: 1;
+}
+/* Anything pinned to the screen says so here as well, so the rule above can
+   never pull it back into the page. (It did: on a phone the tab bar ended up
+   as the last thing in the page instead of along the bottom of the screen.) */
+body.flood > .usermenu, body.flood > .ctxmenu, body.flood > .emojipicker, body.flood > .notifyask, body.flood > .drawer-back, body.flood > .pullrefresh, body.flood > .wn-back { position: fixed; }
+/* The page's own content now sits one level down, inside .appscroll. */
+body.flood > .appscroll > * { position: relative; z-index: 1; }
+
+/* --- the countdown itself -------------------------------------------------- */
+
+.stage {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2vh 4vw 4vh; text-align: center; min-height: 0;
+}
+
+.stage-kicker {
+  margin: 0 0 .6vh;
+  font: 600 clamp(11px, 1.35vw, 17px)/1 var(--mono);
+  letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .62);
+}
+
+.stage-title {
+  margin: 0 0 1.2vh;
+  font-size: clamp(24px, 4.6vw, 66px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05;
+  color: #fff;
+}
+
+.stage-clock {
+  margin: 0;
+  font-weight: 700; letter-spacing: -.055em; line-height: .82;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, .22);
+  /* m:ss -- the shape it spends most of the day in */
+  font-size: clamp(78px, 21vw, 300px);
+}
+/* Bare seconds get the whole screen; longer shapes step down so they still fit
+   on one line at any width. */
+.stage-clock[data-w="s"]    { font-size: clamp(96px, 26vw, 360px); letter-spacing: -.045em; }
+.stage-clock[data-w="hms"]  { font-size: clamp(58px, 15vw, 215px); }
+.stage-clock[data-w="dhms"] { font-size: clamp(40px, 10vw, 145px); letter-spacing: -.04em; }
+
+/* One cell per digit, all the same width, so nothing shifts as they count.
+   An empty cell is a digit the number does not need yet -- it holds the space
+   open rather than letting the rest of the row slide across. */
+.stage-clock .cell { display: inline-block; width: 1ch; text-align: center; }
+.stage-clock .sep  { display: inline-block; }
+
+.stage-sub {
+  margin: 2.2vh 0 0;
+  font-size: clamp(13px, 1.7vw, 23px); line-height: 1.5;
+  color: rgba(255, 255, 255, .84);
+}
+.stage-sub b { font-weight: 600; color: #fff; }
+.stage-sub .dot { opacity: .45; margin: 0 .7em; }
+
+.stage-bar {
+  width: min(760px, 78vw); height: 5px; margin-top: 3.4vh;
+  background: rgba(0, 0, 0, .26); border-radius: 4px; overflow: hidden;
+}
+.stage-bar i { display: block; height: 100%; background: rgba(255, 255, 255, .9); border-radius: 4px; transition: width 1s linear; }
+.stage-bar.idle i { background: rgba(255, 255, 255, .28); }
+
+.stage-foot {
+  padding: 0 22px 16px; display: flex; gap: 14px; align-items: center; justify-content: center;
+  font: 400 12px var(--mono); color: rgba(255, 255, 255, .5); flex-wrap: wrap;
+}
+.stage-foot button {
+  background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); color: #fff;
+  font-family: var(--mono); font-size: 11px; padding: 4px 9px;
+}
+.stage-foot button:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.32); }
+
+/* The last minute gets a heartbeat so it reads from across the room. */
+/* The last minute pulses in place. It used to scale the type, which nudged
+   every digit outwards and back once a second. */
+body.flood.is-final .stage-clock { animation: heartbeat 1s ease-in-out infinite; }
+@keyframes heartbeat { 50% { opacity: .74; } }
+@media (prefers-reduced-motion: reduce) {
+  body.flood.is-final .stage-clock { animation: none; }
+  body.flood { transition: none; }
+}
+
+/* --- the bell banner ------------------------------------------------------- */
+
+.flood-bell {
+  display: flex; align-items: center; justify-content: center; gap: 13px;
+  padding: 11px 22px; background: rgba(0, 0, 0, .3);
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+  animation: dropin .3s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes dropin { from { transform: translateY(-100%); opacity: 0; } }
+.flood-bell .ring { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: pulse 1.1s ease-in-out infinite; flex: none; }
+@keyframes pulse { 50% { transform: scale(1.6); opacity: .4; } }
+.flood-bell b { font-size: 15px; font-weight: 600; }
+.flood-bell span { color: rgba(255, 255, 255, .78); font-size: 14px; }
+.flood-bell button { margin-left: 8px; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.24); color: #fff; }
+
+@media (max-width: 620px) {
+  .stage-foot { font-size: 11px; }
+  .flood-bell span { display: none; }
+}
+
+/* A day nobody has confirmed. Muted rather than alarming -- the schedule is
+   probably right, it just has not been checked. */
+.stage-sub .guess {
+  color: rgba(255, 255, 255, .62);
+  border-bottom: 1px dotted rgba(255, 255, 255, .4);
+  cursor: help;
+}
+
+/* --- reading it at a glance -------------------------------------------------
+   Three things, top to bottom, each a different size so the eye sorts them
+   without reading: WHAT is happening (title), HOW LONG is left (the clock),
+   and the facts underneath in fixed places -- when it ends, what is next.
+   Labels are 90% white (6:1 or better on every flood color); nothing is
+   tracked out wider than .08em, and nothing is under 13px.
+--------------------------------------------------------------------------- */
+
+.stage-kicker {
+  font: 600 clamp(13px, 1.4vw, 18px)/1 var(--mono);
+  letter-spacing: .08em;
+  color: rgba(255, 255, 255, .9);
+  margin-bottom: 1vh;
+}
+
+.stage-sub {
+  margin: 2.6vh 0 0;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 10px;
+  font-size: clamp(15px, 1.7vw, 23px); line-height: 1.3; color: #fff;
+}
+.stage-sub .fact {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 9px 18px 10px; min-width: 120px;
+  background: rgba(0, 0, 0, .22); border-radius: 8px;
+}
+.stage-sub .fact small {
+  font: 600 clamp(12px, 1vw, 14px)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .9);
+}
+.stage-sub .fact b { font-weight: 600; color: #fff; }
+.stage-sub .guess {
+  flex-basis: 100%; font-size: clamp(13px, 1.1vw, 15px);
+  color: rgba(255, 255, 255, .9); border-bottom: 0; text-decoration: underline dotted; text-underline-offset: 4px;
+}
+
+.stage-bar { height: 6px; background: rgba(0, 0, 0, .3); }
+
+/* The lunch timer. Smaller than everything about the class on purpose -- it
+   is a second thing going on, not the main one -- but its own box, with its
+   own number, so it cannot be mistaken for part of the class countdown. */
+.stage-lunch { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 2.4vh; }
+.lunchcard {
+  display: grid; grid-template-columns: auto auto; column-gap: 14px; row-gap: 2px; align-items: baseline; text-align: left;
+  padding: 10px 16px 11px;
+  background: rgba(0, 0, 0, .34); border: 1px solid rgba(255, 255, 255, .22); border-radius: 9px;
+}
+.lunchcard.on { border-color: rgba(255, 255, 255, .6); }
+.lunchcard small {
+  grid-column: 1 / -1;
+  font: 600 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .9);
+}
+.lunchcard .nm { font-size: clamp(16px, 1.6vw, 21px); font-weight: 600; }
+.lunchcard .t {
+  font: 700 clamp(22px, 2.6vw, 34px)/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.03em;
+  justify-self: end;
+}
+.lunchcard .tail { grid-column: 1 / -1; font-size: 13.5px; color: rgba(255, 255, 255, .9); }
+
+.stage-foot { font: 400 13px var(--mono); color: rgba(255, 255, 255, .9); gap: 10px; }
+.stage-foot button { font-size: 13px; padding: 6px 11px; }
+.flood-bell span { color: rgba(255, 255, 255, .92); }
+
+@media (max-width: 620px) {
+  .stage-foot { font-size: 13px; }
+  .stage-sub .fact { min-width: 0; padding: 8px 13px 9px; flex: 1 1 40%; }
+  .lunchcard { flex: 1 1 100%; }
+}
+/* A short screen (a phone on its side) has no room for everything: let the
+   page scroll rather than squeeze the clock. */
+@media (max-height: 520px) {
+  body.flood { overflow: auto; }
+  .stage { justify-content: flex-start; padding-top: 2vh; }
+}
+
+/* === phones ===================================================================
+   The countdown used to clip anything that did not fit, which was fine on a
+   projector and wrong on a phone held upright with a lunch timer showing.
+   The page now scrolls if it has to, and never sideways.
+============================================================================= */
+body.flood { overflow: hidden auto; }
+.stage { min-height: min-content; }
+.stage-title { overflow-wrap: anywhere; text-wrap: balance; }
+.stage-foot { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.topbar--flood .topbar-in { padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)); }
+
+@media (max-width: 620px) {
+  .stage { padding: 2vh 14px 3vh; }
+  .stage-title { font-size: clamp(24px, 7.4vw, 40px); }
+  .stage-clock { font-size: clamp(84px, 27vw, 170px); }
+  .stage-clock[data-w="s"] { font-size: clamp(110px, 36vw, 220px); }
+  .stage-clock[data-w="hms"] { font-size: clamp(60px, 18.5vw, 120px); }
+  .stage-clock[data-w="dhms"] { font-size: clamp(38px, 11.5vw, 80px); }
+  .stage-sub { gap: 8px; margin-top: 2.2vh; width: 100%; }
+  .stage-sub .fact b { font-size: 16.5px; overflow-wrap: anywhere; text-align: center; }
+  .stage-bar { width: 100%; }
+  .stage-lunch { width: 100%; }
+  .lunchcard .t { font-size: 26px; }
+  .stage-foot { gap: 8px; }
+  .stage-foot button, .stage-foot .btn { flex: 1 1 auto; justify-content: center; min-height: 44px; font-size: 14px; }
+  .stage-foot > span { flex-basis: 100%; text-align: center; }
+  .flood-bell { flex-wrap: wrap; padding: 10px 14px; }
+}
+.topbar--flood .topbar-in { padding-top: max(9px, env(safe-area-inset-top)); }
+@media (min-width: 781px) { .topbar--flood .topbar-in { padding-top: 0; } }
+
+/* The countdown with an account's own picture behind it: the picture, tinted
+   with the countdown's color (how much is the account's "darken" setting),
+   so green, amber and red still say what is happening. */
+body.flood.custom-bg {
+  background-image: linear-gradient(color-mix(in srgb, var(--flood) var(--user-dim), transparent), color-mix(in srgb, var(--flood) var(--user-dim), transparent)), var(--user-bg);
+  background-size: cover; background-position: center;
+}
+
+/* Full screen (the Full screen button): only the countdown, bigger. */
+html.cd-full body > *:not(:has(.stage)), html.cd-full .appscroll > *:not(:has(.stage)):not(.stage), html.cd-full .tipbubble, html.cd-full .tabbar { display: none !important; }
+html.cd-full .appscroll { overflow: visible; transform: none; }
+html.cd-full .stage { position: fixed; inset: 0; z-index: 9999; width: calc(100 * var(--fw, 1vw)); height: calc(100 * var(--fh, 1vh)); box-sizing: border-box; padding: calc(3 * var(--fh, 1vh)) calc(4 * var(--fw, 1vw)); cursor: none; }
+html.cd-full .stage-kicker { font-size: clamp(13px, calc(1.8 * var(--fw, 1vw)), 24px); }
+html.cd-full .stage-title { font-size: clamp(28px, calc(5.5 * var(--fw, 1vw)), 90px); }
+html.cd-full .stage-clock { font-size: min(calc(27 * var(--fw, 1vw)), calc(46 * var(--fh, 1vh))); }
+html.cd-full .stage-clock[data-w="s"] { font-size: min(calc(33 * var(--fw, 1vw)), calc(56 * var(--fh, 1vh))); }
+html.cd-full .stage-clock[data-w="hms"] { font-size: min(calc(17 * var(--fw, 1vw)), calc(36 * var(--fh, 1vh))); }
+html.cd-full .stage-clock[data-w="dhms"] { font-size: min(calc(10 * var(--fw, 1vw)), calc(24 * var(--fh, 1vh))); }
+html.cd-full .stage-clock { white-space: nowrap; }
+html.cd-full .stage-sub { font-size: clamp(15px, calc(2.2 * var(--fw, 1vw)), 30px); }
+html.cd-full .stage-bar { width: min(1100px, calc(84 * var(--fw, 1vw))); height: 7px; }
+.cd-hint { position: absolute; bottom: 24px; left: 0; right: 0; margin: 0; font-size: 15px; color: rgba(255, 255, 255, .9); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.cd-hint.show { opacity: 1; }
+
+/* An upright phone that could not be locked sideways: the picture is turned. */
+html.cd-full.force-land { --fw: 1vh; --fh: 1vw; }
+html.cd-full.force-land .stage { inset: auto; top: 50%; left: 50%; width: 100vh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
+
+/* The nav bar moved to the bottom or a side (html[data-nav]): the countdown's
+   own "everything in the page" rule above must not pull it back to the top. */
+@media (min-width: 781px) {
+  html[data-navpos="bottom"] body.flood > header.topbar,
+  html[data-navpos="left"] body.flood > header.topbar,
+  html[data-navpos="right"] body.flood > header.topbar { position: fixed !important; z-index: 40 !important; }   /* that rule names two elements by id, so it outranks anything without !important */
+}
+/* On a phone with the bar down the side, the countdown has 60px less room. */
+html[data-navpos="left"] .stage-clock, html[data-navpos="right"] .stage-clock { zoom: .82; white-space: nowrap; }
+/* The bar down the side on the countdown: the page you are on is marked in the countdown's own colors. */
+@media (min-width: 781px) {
+  html[data-navpos="left"] .topbar--flood .navlink[aria-current="page"], html[data-navpos="right"] .topbar--flood .navlink[aria-current="page"] { background: rgba(255, 255, 255, .18); color: #fff; }
+  html[data-navpos="left"] .topbar--flood .navlink, html[data-navpos="right"] .topbar--flood .navlink,
+  html[data-navpos="left"] .topbar--flood .navlink-btn, html[data-navpos="right"] .topbar--flood .navlink-btn,
+  html[data-navpos="left"] .topbar--flood .navlink-doc, html[data-navpos="right"] .topbar--flood .navlink-doc { color: rgba(255, 255, 255, .9); }
+  html[data-navpos="left"] .topbar--flood .readout, html[data-navpos="right"] .topbar--flood .readout { border-top-color: rgba(255, 255, 255, .22); }
+}
+/* A pop-up on the countdown stays exactly where it was put: the rule above
+   that keeps the page's parts in line must not pull it into the page. */
+body.flood > .tipbubble.tip-at-custom, body.flood > .tipbubble.tip-at-top,
+body.flood > .tipbubble.tip-at-bottom-right, body.flood > .tipbubble.tip-at-bottom-left { position: fixed !important; z-index: 60 !important; }
