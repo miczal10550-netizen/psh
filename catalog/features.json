@@ -1,0 +1,2174 @@
+{
+  "about": "What each update adds that the owner may want to hold back as Coming soon. Shipped inside every update file. One entry per new thing: id (short, never reused), name, kind (feature | button | page), added (date), where (the heading it is listed under), about (one line), preview (the page to look at it on), parts (what it is on the pages: page or 'all', sel = computer selector, selPhone = phone selector if different, look = badge | tag | cover).",
+  "entries": [
+    {
+      "id": "lostfound",
+      "name": "Lost & Found",
+      "kind": "page",
+      "added": "2026-12-01",
+      "where": "Pages",
+      "about": "Report something found or missing, see what has been handed in, say an item is yours, and chat with staff about it.",
+      "preview": "/lost-found",
+      "parts": [
+        {
+          "name": "Lost & Found tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/lost-found\"]",
+          "selPhone": ".drawer-row[href=\"/lost-found\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Lost & Found page",
+          "page": "/lost-found",
+          "sel": "main",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "dashgraphs",
+      "name": "Dashboard graphs",
+      "kind": "feature",
+      "added": "2026-12-01",
+      "where": "Staff console",
+      "about": "A graph for each thing that is counted, over any length of time, in the order each person likes. For staff other than you.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Graphs on the dashboard",
+          "page": "/staff",
+          "sel": ".dash-graphs",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "appdisc",
+      "name": "Application discussions",
+      "kind": "feature",
+      "added": "2026-12-01",
+      "where": "Staff Apps",
+      "about": "A discussion for each staff application: one side with the applicant (on their Staff Apps page while it is on), one for staff only.",
+      "preview": "/apps",
+      "parts": [
+        {
+          "name": "Chat with staff on the Staff Apps page",
+          "page": "/apps",
+          "sel": "#appchat",
+          "look": "cover"
+        },
+        {
+          "name": "Discussion tab on an application (staff console)",
+          "page": "/staff",
+          "sel": ".app-tabs",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "threads",
+      "name": "Threads in the staff chat",
+      "kind": "feature",
+      "added": "2026-12-01",
+      "where": "Staff console",
+      "about": "Smaller conversations inside a chat: start one from a message or the Threads button, invite and kick people, lock, close. For staff other than you.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Threads button at the top of a chat",
+          "page": "/staff",
+          "sel": ".cl-threads-btn",
+          "look": "badge"
+        },
+        {
+          "name": "Thread chips under messages",
+          "page": "/staff",
+          "sel": ".cl-thread",
+          "look": "badge"
+        },
+        {
+          "name": "Threads in the list of chats",
+          "page": "/staff",
+          "sel": ".chan-thread",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "attendance",
+      "name": "Attendance counter",
+      "kind": "feature",
+      "added": "2026-11-30",
+      "about": "Students count their own Present, Tardy and Absent for each block of a day, with totals. In My Stuff.",
+      "preview": "/my-stuff",
+      "parts": [
+        {
+          "name": "Attendance card in My Stuff",
+          "page": "/my-stuff",
+          "sel": "a.bp-tile[href=\"/attendance\"]",
+          "look": "tag"
+        },
+        {
+          "name": "The Attendance page",
+          "page": "/attendance",
+          "sel": "#list",
+          "look": "cover"
+        }
+      ],
+      "where": "My Stuff"
+    },
+    {
+      "id": "dnd",
+      "name": "Do Not Disturb status",
+      "kind": "button",
+      "added": "2026-11-30",
+      "about": "Online / Do Not Disturb in the menu under your name: no notifications, calls arrive silently.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Status buttons in the menu under your name",
+          "page": "all",
+          "sel": ".um-status-row",
+          "look": "tag"
+        }
+      ],
+      "where": "Menu under your name"
+    },
+    {
+      "id": "clock",
+      "name": "Clock page",
+      "kind": "page",
+      "added": "2026-11-26",
+      "about": "A big live clock, digital or round, with full screen. A tab in the nav bar.",
+      "preview": "/clock",
+      "parts": [
+        {
+          "name": "Clock tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/clock\"]",
+          "selPhone": "a[href=\"/clock\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Clock page",
+          "page": "/clock",
+          "sel": "#list",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    }
+  ],
+  "library_about": "Everything else on the site that can be held back, for Staff -> All features. Same shape as entries; ids never clash with them.",
+  "library": [
+    {
+      "id": "pg-countdown",
+      "name": "Countdown",
+      "kind": "page",
+      "about": "The live countdown to the next bell.",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Countdown tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/\"]",
+          "selPhone": ".drawer-row[href=\"/\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Countdown page",
+          "page": "/",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    },
+    {
+      "id": "pg-schedule",
+      "name": "Schedule",
+      "kind": "page",
+      "about": "The day's blocks and the week.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Schedule tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/schedule\"]",
+          "selPhone": ".drawer-row[href=\"/schedule\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Schedule page",
+          "page": "/schedule",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    },
+    {
+      "id": "pg-calendar",
+      "name": "Calendar",
+      "kind": "page",
+      "about": "The school calendar.",
+      "preview": "/calendar",
+      "parts": [
+        {
+          "name": "Calendar tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/calendar\"]",
+          "selPhone": ".drawer-row[href=\"/calendar\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Calendar page",
+          "page": "/calendar",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    },
+    {
+      "id": "pg-announce",
+      "name": "Announcements",
+      "kind": "page",
+      "about": "Announcements from staff.",
+      "preview": "/announcements",
+      "parts": [
+        {
+          "name": "Announcements tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/announcements\"]",
+          "selPhone": ".drawer-row[href=\"/announcements\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Announcements page",
+          "page": "/announcements",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    },
+    {
+      "id": "pg-polls",
+      "name": "Polls",
+      "kind": "page",
+      "about": "Polls people can vote in.",
+      "preview": "/polls",
+      "parts": [
+        {
+          "name": "Polls tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/polls\"]",
+          "selPhone": ".drawer-row[href=\"/polls\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Polls page",
+          "page": "/polls",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    },
+    {
+      "id": "pg-mystuff",
+      "name": "My Stuff",
+      "kind": "page",
+      "about": "Planner, grades, flashcards, focus and attendance in one place.",
+      "preview": "/my-stuff",
+      "parts": [
+        {
+          "name": "My Stuff tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/my-stuff\"]",
+          "selPhone": ".drawer-row[href=\"/my-stuff\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The My Stuff page",
+          "page": "/my-stuff",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    },
+    {
+      "id": "pg-support",
+      "name": "Support",
+      "kind": "page",
+      "about": "Tickets to staff.",
+      "preview": "/support",
+      "parts": [
+        {
+          "name": "Support tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/support\"]",
+          "selPhone": ".drawer-row[href=\"/support\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Support page",
+          "page": "/support",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    },
+    {
+      "id": "pg-apps",
+      "name": "Staff Apps",
+      "kind": "page",
+      "about": "The staff application form.",
+      "preview": "/apps",
+      "parts": [
+        {
+          "name": "Staff Apps tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/apps\"]",
+          "selPhone": ".drawer-row[href=\"/apps\"]",
+          "look": "badge"
+        },
+        {
+          "name": "The Staff Apps page",
+          "page": "/apps",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "Pages"
+    },
+    {
+      "id": "pg-planner",
+      "name": "Planner",
+      "kind": "page",
+      "about": "Assignments, tests and projects.",
+      "preview": "/my-stuff",
+      "parts": [
+        {
+          "name": "Planner card in My Stuff",
+          "page": "/my-stuff",
+          "sel": "a.bp-tile[href=\"/planner\"]",
+          "look": "tag"
+        },
+        {
+          "name": "The Planner page",
+          "page": "/planner",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "My Stuff"
+    },
+    {
+      "id": "pg-grades",
+      "name": "Grades",
+      "kind": "page",
+      "about": "Classes, scores and GPA.",
+      "preview": "/my-stuff",
+      "parts": [
+        {
+          "name": "Grades card in My Stuff",
+          "page": "/my-stuff",
+          "sel": "a.bp-tile[href=\"/grades\"]",
+          "look": "tag"
+        },
+        {
+          "name": "The Grades page",
+          "page": "/grades",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "My Stuff"
+    },
+    {
+      "id": "pg-flash",
+      "name": "Flashcards",
+      "kind": "page",
+      "about": "Sets of cards to study.",
+      "preview": "/my-stuff",
+      "parts": [
+        {
+          "name": "Flashcards card in My Stuff",
+          "page": "/my-stuff",
+          "sel": "a.bp-tile[href=\"/flashcards\"]",
+          "look": "tag"
+        },
+        {
+          "name": "The Flashcards page",
+          "page": "/flashcards",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "My Stuff"
+    },
+    {
+      "id": "pg-focus",
+      "name": "Focus",
+      "kind": "page",
+      "about": "Focus timer and checklist.",
+      "preview": "/my-stuff",
+      "parts": [
+        {
+          "name": "Focus card in My Stuff",
+          "page": "/my-stuff",
+          "sel": "a.bp-tile[href=\"/focus\"]",
+          "look": "tag"
+        },
+        {
+          "name": "The Focus page",
+          "page": "/focus",
+          "sel": "main",
+          "look": "cover"
+        }
+      ],
+      "where": "My Stuff"
+    },
+    {
+      "id": "bt-notice",
+      "name": "Notice button",
+      "kind": "button",
+      "about": "The Notice button in the nav bar.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Notice button",
+          "page": "all",
+          "sel": "button.navlink-btn[data-notice]",
+          "look": "badge",
+          "selPhone": ".drawer-row[data-notice], .morerow[data-notice]"
+        }
+      ],
+      "where": "Top bar and nav bar"
+    },
+    {
+      "id": "bt-info",
+      "name": "Info link",
+      "kind": "button",
+      "about": "The Info link to your document.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Info link",
+          "page": "all",
+          "sel": ".navlink-doc",
+          "look": "badge"
+        }
+      ],
+      "where": "Top bar and nav bar"
+    },
+    {
+      "id": "bt-theme",
+      "name": "Light / Dark switch",
+      "kind": "button",
+      "about": "The button that switches the theme.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Light / Dark switch",
+          "page": "all",
+          "sel": "[data-theme-toggle]",
+          "look": "badge"
+        }
+      ],
+      "where": "Top bar and nav bar"
+    },
+    {
+      "id": "bt-fullscreen",
+      "name": "Full screen button (top bar)",
+      "kind": "button",
+      "about": "Full screen from any page.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Full screen button (top bar)",
+          "page": "all",
+          "sel": ".topbar-focus",
+          "look": "badge"
+        }
+      ],
+      "where": "Top bar and nav bar"
+    },
+    {
+      "id": "bt-bell",
+      "name": "Notifications bell",
+      "kind": "button",
+      "about": "The bell with what is waiting for staff.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Notifications bell",
+          "page": "all",
+          "sel": ".bellbtn",
+          "look": "badge"
+        }
+      ],
+      "where": "Top bar and nav bar"
+    },
+    {
+      "id": "bt-signup",
+      "name": "Sign up / Log in button",
+      "kind": "button",
+      "about": "The button guests use to sign in or make an account.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Sign up / Log in button",
+          "page": "all",
+          "sel": ".acctlink",
+          "look": "badge"
+        }
+      ],
+      "where": "Top bar and nav bar"
+    },
+    {
+      "id": "bt-background",
+      "name": "Custom Background (guest lock)",
+      "kind": "button",
+      "about": "The Background button guests see.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Custom Background (guest lock)",
+          "page": "all",
+          "sel": ".locked-feat",
+          "look": "badge"
+        }
+      ],
+      "where": "Top bar and nav bar"
+    },
+    {
+      "id": "bt-topclock",
+      "name": "Clock in the top bar",
+      "kind": "button",
+      "about": "The small live clock and date in the bar.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Clock in the top bar",
+          "page": "all",
+          "sel": ".readout",
+          "look": "tag"
+        }
+      ],
+      "where": "Top bar and nav bar"
+    },
+    {
+      "id": "pg-listupd",
+      "name": "List updates",
+      "kind": "page",
+      "where": "Pages",
+      "about": "The list of updates people write for the site.",
+      "preview": "/list-updates",
+      "parts": [
+        {
+          "name": "List updates tab in the nav bar",
+          "page": "all",
+          "sel": "a.navlink[href=\"/list-updates\"]",
+          "look": "badge",
+          "selPhone": ".drawer-row[href=\"/list-updates\"]"
+        },
+        {
+          "name": "The List updates page",
+          "page": "/list-updates",
+          "sel": "main",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "pg-account",
+      "name": "Account page",
+      "kind": "page",
+      "where": "Pages",
+      "about": "Where people sign in and look after their account.",
+      "preview": "/signin",
+      "parts": [
+        {
+          "name": "The Account page",
+          "page": "/signin",
+          "sel": "main",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "pg-stafftab",
+      "name": "Staff tab",
+      "kind": "button",
+      "where": "Pages",
+      "about": "The Staff tab staff see in the nav bar.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Staff tab",
+          "page": "all",
+          "sel": "a.navlink[href=\"/staff\"]",
+          "look": "badge",
+          "selPhone": ".drawer-row[href=\"/staff\"]"
+        }
+      ]
+    },
+    {
+      "id": "bt-brand",
+      "name": "Site name and logo",
+      "kind": "button",
+      "where": "Top bar and nav bar",
+      "about": "The name at the start of the bar. It goes to the countdown.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Site name and logo",
+          "page": "all",
+          "sel": ".brand",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "bt-more",
+      "name": "More button",
+      "kind": "button",
+      "where": "Top bar and nav bar",
+      "about": "The More button that holds the tabs that do not fit.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "More button",
+          "page": "all",
+          "sel": ".navlink-more",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "bt-stamp",
+      "name": "Schedule updated stamp",
+      "kind": "feature",
+      "where": "Top bar and nav bar",
+      "about": "The small \"Schedule updated\" line in the bar.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Schedule updated stamp",
+          "page": "all",
+          "sel": ".stamp",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "bt-mystuff-g",
+      "name": "My Stuff link for guests",
+      "kind": "button",
+      "where": "Top bar and nav bar",
+      "about": "The locked My Stuff tab that sends guests to sign in.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "My Stuff link for guests",
+          "page": "all",
+          "sel": ".navlink-locked",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "ph-settings",
+      "name": "Settings (phone menu)",
+      "kind": "button",
+      "where": "Top bar and nav bar",
+      "about": "The Settings row in the phone menu.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Settings (phone menu)",
+          "page": "all",
+          "sel": "[data-part=\"settings\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "um-profile",
+      "name": "My profile",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "Name, picture and status.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "My profile",
+          "page": "all",
+          "sel": "[data-part=\"um-profile\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-account",
+      "name": "Account (menu)",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "The link to the Account page.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Account (menu)",
+          "page": "all",
+          "sel": "[data-part=\"um-account\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-background",
+      "name": "Custom Background",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "Choosing a background picture or color.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Custom Background",
+          "page": "all",
+          "sel": "[data-part=\"um-background\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-chat",
+      "name": "Staff chat (menu)",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "The shortcut to the staff chat.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Staff chat (menu)",
+          "page": "all",
+          "sel": "[data-part=\"um-chat\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-call",
+      "name": "Call Someone",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "Starting a call from any page.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Call Someone",
+          "page": "all",
+          "sel": "[data-part=\"um-call\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-theme",
+      "name": "Light / Dark (menu)",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "Switching the theme from the menu.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Light / Dark (menu)",
+          "page": "all",
+          "sel": "[data-part=\"um-theme\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-navpos",
+      "name": "Nav bar position",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "Putting the nav bar at the top, bottom, left or right.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Nav bar position",
+          "page": "all",
+          "sel": "[data-part=\"um-navpos\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-navwords",
+      "name": "Show words in nav bar",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "Words on the nav bar, or only icons.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Show words in nav bar",
+          "page": "all",
+          "sel": ".um-toggle",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-install",
+      "name": "Install as an app",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "Putting the site on the home screen.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Install as an app",
+          "page": "all",
+          "sel": "[data-part=\"install\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-push",
+      "name": "Notifications on / off",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "Turning bell notifications on or off.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Notifications on / off",
+          "page": "all",
+          "sel": "[data-part=\"push\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-pushlive",
+      "name": "Live countdown notification",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "The countdown that stays in the notifications.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Live countdown notification",
+          "page": "all",
+          "sel": "[data-part=\"push-live\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "um-pushcheck",
+      "name": "Check notifications",
+      "kind": "button",
+      "where": "Menu under your name",
+      "about": "The test that finds why notifications do not arrive.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Check notifications",
+          "page": "all",
+          "sel": "[data-part=\"push-check\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "cd-kicker",
+      "name": "Day type line",
+      "kind": "feature",
+      "where": "Countdown",
+      "about": "The day type above the countdown, like Red Day.",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Day type line",
+          "page": "/",
+          "sel": "#kicker",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "cd-sub",
+      "name": "Facts under the countdown",
+      "kind": "feature",
+      "where": "Countdown",
+      "about": "What starts next and when school is out.",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Facts under the countdown",
+          "page": "/",
+          "sel": "#sub",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "cd-bar",
+      "name": "Progress bar",
+      "kind": "feature",
+      "where": "Countdown",
+      "about": "The bar that fills as the block goes by.",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Progress bar",
+          "page": "/",
+          "sel": "#bar",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "cd-lunch",
+      "name": "Lunch line",
+      "kind": "feature",
+      "where": "Countdown",
+      "about": "What is for lunch, under the countdown.",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Lunch line",
+          "page": "/",
+          "sel": "#lunch",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "cd-sound",
+      "name": "Sound on / off",
+      "kind": "button",
+      "where": "Countdown",
+      "about": "The chime when a block ends.",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Sound on / off",
+          "page": "/",
+          "sel": "[data-part=\"sound\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "cd-full",
+      "name": "Full screen (countdown)",
+      "kind": "button",
+      "where": "Countdown",
+      "about": "The countdown on the whole screen.",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Full screen (countdown)",
+          "page": "/",
+          "sel": "[data-part=\"fullscreen\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "cd-lunchchg",
+      "name": "Change lunch link",
+      "kind": "button",
+      "where": "Countdown",
+      "about": "The Change link next to \"You have 1st lunch\".",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Change lunch link",
+          "page": "/",
+          "sel": "[data-part=\"lunch-change\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "cd-bellbar",
+      "name": "Bell banner",
+      "kind": "feature",
+      "where": "Countdown",
+      "about": "The banner across the top when a bell rings.",
+      "preview": "/",
+      "parts": [
+        {
+          "name": "Bell banner",
+          "page": "/",
+          "sel": "#bellbar",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "sc-head",
+      "name": "Day line",
+      "kind": "feature",
+      "where": "Schedule",
+      "about": "The line with the day, its type and the hours.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Day line",
+          "page": "/schedule",
+          "sel": "#head",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "sc-today",
+      "name": "Blocks of the day",
+      "kind": "feature",
+      "where": "Schedule",
+      "about": "The list of blocks with their times.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Blocks of the day",
+          "page": "/schedule",
+          "sel": ".home-grid > section.panel",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "sc-lunchpick",
+      "name": "Your lunch",
+      "kind": "feature",
+      "where": "Schedule",
+      "about": "Choosing 1st, 2nd or 3rd lunch.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Your lunch",
+          "page": "/schedule",
+          "sel": "[data-part=\"lunch-pick\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "sc-week",
+      "name": "This week",
+      "kind": "feature",
+      "where": "Schedule",
+      "about": "The week with each day and its type.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "This week",
+          "page": "/schedule",
+          "sel": "[data-part=\"week\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "sc-daytypes",
+      "name": "Day types",
+      "kind": "feature",
+      "where": "Schedule",
+      "about": "The other kinds of day and their times.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Day types",
+          "page": "/schedule",
+          "sel": "[data-part=\"day-types\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "sc-lunchmenu",
+      "name": "Lunch menu",
+      "kind": "feature",
+      "where": "Schedule",
+      "about": "What is for lunch this week.",
+      "preview": "/schedule",
+      "parts": [
+        {
+          "name": "Lunch menu",
+          "page": "/schedule",
+          "sel": "[data-part=\"lunch-menu\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "cal-head",
+      "name": "Today line",
+      "kind": "feature",
+      "where": "Calendar",
+      "about": "The line that says what today is.",
+      "preview": "/calendar",
+      "parts": [
+        {
+          "name": "Today line",
+          "page": "/calendar",
+          "sel": "#head",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "cal-month",
+      "name": "Month",
+      "kind": "feature",
+      "where": "Calendar",
+      "about": "The month with each day and its type.",
+      "preview": "/calendar",
+      "parts": [
+        {
+          "name": "Month",
+          "page": "/calendar",
+          "sel": "#calendar",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "cal-nav",
+      "name": "Month buttons",
+      "kind": "button",
+      "where": "Calendar",
+      "about": "Back, Today and forward.",
+      "preview": "/calendar",
+      "parts": [
+        {
+          "name": "Month buttons",
+          "page": "/calendar",
+          "sel": ".calhead",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "cal-legend",
+      "name": "Color key",
+      "kind": "feature",
+      "where": "Calendar",
+      "about": "The key under the month.",
+      "preview": "/calendar",
+      "parts": [
+        {
+          "name": "Color key",
+          "page": "/calendar",
+          "sel": ".callegend",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "ck-full",
+      "name": "Full screen (clock)",
+      "kind": "button",
+      "where": "Clock",
+      "about": "The clock on the whole screen.",
+      "preview": "/clock",
+      "parts": [
+        {
+          "name": "Full screen (clock)",
+          "page": "/clock",
+          "sel": ".ck-fullbtn",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "ck-format",
+      "name": "12h / 24h switch",
+      "kind": "button",
+      "where": "Clock",
+      "about": "Choosing a 12 or 24 hour clock.",
+      "preview": "/clock",
+      "parts": [
+        {
+          "name": "12h / 24h switch",
+          "page": "/clock",
+          "sel": ".ck-fmt[aria-label=\"Clock format\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "ck-face",
+      "name": "Digital / Circle switch",
+      "kind": "button",
+      "where": "Clock",
+      "about": "Choosing the digital or the round clock.",
+      "preview": "/clock",
+      "parts": [
+        {
+          "name": "Digital / Circle switch",
+          "page": "/clock",
+          "sel": ".ck-fmt[aria-label=\"Clock face\"]",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "pl-add",
+      "name": "Add to planner",
+      "kind": "button",
+      "where": "Planner",
+      "about": "The button that adds an assignment, test or project.",
+      "preview": "/planner",
+      "parts": [
+        {
+          "name": "Add to planner",
+          "page": "/planner",
+          "sel": ".pl-add",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "pl-tabs",
+      "name": "Planner filters",
+      "kind": "button",
+      "where": "Planner",
+      "about": "To do, Overdue, Done and All.",
+      "preview": "/planner",
+      "parts": [
+        {
+          "name": "Planner filters",
+          "page": "/planner",
+          "sel": ".pl-tabs",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "pl-overdue",
+      "name": "Missing list",
+      "kind": "feature",
+      "where": "Planner",
+      "about": "The list at the side of the planner with everything past due and not finished.",
+      "preview": "/planner",
+      "parts": [
+        {
+          "name": "Missing list",
+          "page": "/planner",
+          "sel": ".pl-side",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "pl-cal",
+      "name": "Planner calendar",
+      "kind": "feature",
+      "where": "Planner",
+      "about": "The month with what is due on each day.",
+      "preview": "/planner",
+      "parts": [
+        {
+          "name": "Planner calendar",
+          "page": "/planner",
+          "sel": "section.pc",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "gr-gpa",
+      "name": "GPA",
+      "kind": "feature",
+      "where": "Grades",
+      "about": "The GPA and the count of each letter.",
+      "preview": "/grades",
+      "parts": [
+        {
+          "name": "GPA",
+          "page": "/grades",
+          "sel": "[data-part=\"gpa\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "gr-classes",
+      "name": "Classes and scores",
+      "kind": "feature",
+      "where": "Grades",
+      "about": "The classes with their scores.",
+      "preview": "/grades",
+      "parts": [
+        {
+          "name": "Classes and scores",
+          "page": "/grades",
+          "sel": "[data-part=\"classes\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "gr-save",
+      "name": "Save bar",
+      "kind": "feature",
+      "where": "Grades",
+      "about": "Save and Discard at the bottom of Grades.",
+      "preview": "/grades",
+      "parts": [
+        {
+          "name": "Save bar",
+          "page": "/grades",
+          "sel": ".gr-savebar",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "fc-new",
+      "name": "New set",
+      "kind": "button",
+      "where": "Flashcards",
+      "about": "The button that makes a set of cards.",
+      "preview": "/flashcards",
+      "parts": [
+        {
+          "name": "New set",
+          "page": "/flashcards",
+          "sel": "#head .fc-headrow .btn-primary",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "fc-sets",
+      "name": "Sets of cards",
+      "kind": "feature",
+      "where": "Flashcards",
+      "about": "The list of sets.",
+      "preview": "/flashcards",
+      "parts": [
+        {
+          "name": "Sets of cards",
+          "page": "/flashcards",
+          "sel": "#list",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "fo-timer",
+      "name": "Focus timer",
+      "kind": "feature",
+      "where": "Focus",
+      "about": "The timer with Focus and breaks.",
+      "preview": "/focus",
+      "parts": [
+        {
+          "name": "Focus timer",
+          "page": "/focus",
+          "sel": ".fo-timer",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "fo-modes",
+      "name": "Timer modes",
+      "kind": "button",
+      "where": "Focus",
+      "about": "Focus, Short break and Long break.",
+      "preview": "/focus",
+      "parts": [
+        {
+          "name": "Timer modes",
+          "page": "/focus",
+          "sel": ".fo-modes",
+          "look": "tag"
+        }
+      ]
+    },
+    {
+      "id": "fo-settings",
+      "name": "Timer settings",
+      "kind": "button",
+      "where": "Focus",
+      "about": "How long each part of the timer is.",
+      "preview": "/focus",
+      "parts": [
+        {
+          "name": "Timer settings",
+          "page": "/focus",
+          "sel": ".fo-setbtn",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "fo-check",
+      "name": "Focus checklist",
+      "kind": "feature",
+      "where": "Focus",
+      "about": "The list of things to get done.",
+      "preview": "/focus",
+      "parts": [
+        {
+          "name": "Focus checklist",
+          "page": "/focus",
+          "sel": ".fo-check",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "fo-mode",
+      "name": "Focus mode",
+      "kind": "button",
+      "where": "Focus",
+      "about": "Paperwork or Work on computer.",
+      "preview": "/focus",
+      "parts": [
+        {
+          "name": "Focus mode",
+          "page": "/focus",
+          "sel": "#head .fc-headrow button",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "at-totals",
+      "name": "Attendance totals",
+      "kind": "feature",
+      "where": "Attendance",
+      "about": "The Present, Tardy and Absent counts.",
+      "preview": "/attendance",
+      "parts": [
+        {
+          "name": "Attendance totals",
+          "page": "/attendance",
+          "sel": ".at-totals",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "at-cal",
+      "name": "Attendance calendar",
+      "kind": "feature",
+      "where": "Attendance",
+      "about": "The month to pick a day from.",
+      "preview": "/attendance",
+      "parts": [
+        {
+          "name": "Attendance calendar",
+          "page": "/attendance",
+          "sel": ".at-cal",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "at-day",
+      "name": "Marking a day",
+      "kind": "feature",
+      "where": "Attendance",
+      "about": "P, T or A for each block of the day.",
+      "preview": "/attendance",
+      "parts": [
+        {
+          "name": "Marking a day",
+          "page": "/attendance",
+          "sel": ".at-day",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "at-allpres",
+      "name": "All present",
+      "kind": "button",
+      "where": "Attendance",
+      "about": "One press marks the whole day present.",
+      "preview": "/attendance",
+      "parts": [
+        {
+          "name": "All present",
+          "page": "/attendance",
+          "sel": ".at-dayfoot button",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "at-classes",
+      "name": "Totals by class",
+      "kind": "feature",
+      "where": "Attendance",
+      "about": "The counts for each class.",
+      "preview": "/attendance",
+      "parts": [
+        {
+          "name": "Totals by class",
+          "page": "/attendance",
+          "sel": ".at-classes",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "sp-new",
+      "name": "New ticket",
+      "kind": "button",
+      "where": "Support",
+      "about": "The button that starts a ticket.",
+      "preview": "/support",
+      "parts": [
+        {
+          "name": "New ticket",
+          "page": "/support",
+          "sel": "#newBtn",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "sp-list",
+      "name": "Your tickets",
+      "kind": "feature",
+      "where": "Support",
+      "about": "The list of your tickets.",
+      "preview": "/support",
+      "parts": [
+        {
+          "name": "Your tickets",
+          "page": "/support",
+          "sel": ".list-panel",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "sp-pane",
+      "name": "Ticket and reply",
+      "kind": "feature",
+      "where": "Support",
+      "about": "Writing a ticket and reading the answers.",
+      "preview": "/support",
+      "parts": [
+        {
+          "name": "Ticket and reply",
+          "page": "/support",
+          "sel": "#pane",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "ap-form",
+      "name": "Application form",
+      "kind": "feature",
+      "where": "Staff Apps",
+      "about": "The questions and the Send button.",
+      "preview": "/apps",
+      "parts": [
+        {
+          "name": "Application form",
+          "page": "/apps",
+          "sel": "#pane",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "ac-classes",
+      "name": "My classes",
+      "kind": "feature",
+      "where": "Account",
+      "about": "Naming the class in each block.",
+      "preview": "/signin",
+      "parts": [
+        {
+          "name": "My classes",
+          "page": "/signin",
+          "sel": "[data-part=\"acct-my-classes\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "ac-email",
+      "name": "Email",
+      "kind": "feature",
+      "where": "Account",
+      "about": "Adding or changing the email.",
+      "preview": "/signin",
+      "parts": [
+        {
+          "name": "Email",
+          "page": "/signin",
+          "sel": "[data-part=\"acct-email\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "ac-pin",
+      "name": "Recovery PIN",
+      "kind": "feature",
+      "where": "Account",
+      "about": "The PIN that resets a forgotten password.",
+      "preview": "/signin",
+      "parts": [
+        {
+          "name": "Recovery PIN",
+          "page": "/signin",
+          "sel": "[data-part=\"acct-recovery-pin\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "ac-password",
+      "name": "Change password",
+      "kind": "feature",
+      "where": "Account",
+      "about": "Changing the password.",
+      "preview": "/signin",
+      "parts": [
+        {
+          "name": "Change password",
+          "page": "/signin",
+          "sel": "[data-part=\"acct-change-password\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "ac-delete",
+      "name": "Delete my account",
+      "kind": "feature",
+      "where": "Account",
+      "about": "Deleting the account for good.",
+      "preview": "/signin",
+      "parts": [
+        {
+          "name": "Delete my account",
+          "page": "/signin",
+          "sel": "[data-part=\"acct-this-account\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "ru-review",
+      "name": "Updates to review",
+      "kind": "feature",
+      "where": "List updates",
+      "about": "What other people sent in.",
+      "preview": "/list-updates",
+      "parts": [
+        {
+          "name": "Updates to review",
+          "page": "/list-updates",
+          "sel": "[data-part=\"ru-review\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "ru-mine",
+      "name": "Your list",
+      "kind": "feature",
+      "where": "List updates",
+      "about": "Writing your own list of updates.",
+      "preview": "/list-updates",
+      "parts": [
+        {
+          "name": "Your list",
+          "page": "/list-updates",
+          "sel": "[data-part=\"ru-mine\"]",
+          "look": "cover"
+        }
+      ]
+    },
+    {
+      "id": "st-home",
+      "name": "Staff: Overview",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Overview section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Overview",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"home\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-myid",
+      "name": "Staff: My profile",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The My profile section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: My profile",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"myid\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-mystrikes",
+      "name": "Staff: My Strikes",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The My Strikes section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: My Strikes",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"mystrikes\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-chat",
+      "name": "Staff: Chat",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Chat section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Chat",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"chat\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-vc",
+      "name": "Staff: Voice Chat",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Voice Chat section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Voice Chat",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"vc\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-inbox",
+      "name": "Staff: Tickets",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Tickets section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Tickets",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"inbox\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-apps",
+      "name": "Staff: Applications",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Applications section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Applications",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"apps\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-students",
+      "name": "Staff: Accounts",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Accounts section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Accounts",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"students\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-team",
+      "name": "Staff: Add and manage staff",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Add and manage staff section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Add and manage staff",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"team\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-discipline",
+      "name": "Staff: Discipline",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Discipline section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Discipline",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"discipline\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-flags",
+      "name": "Staff: Flags",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Flags section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Flags",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"flags\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-days",
+      "name": "Staff: Bell times",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Bell times section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Bell times",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"days\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-calendar",
+      "name": "Staff: Calendar",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Calendar section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Calendar",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"calendar\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-lunches",
+      "name": "Staff: Lunches",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Lunches section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Lunches",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"lunches\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-classnames",
+      "name": "Staff: Class names",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Class names section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Class names",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"classnames\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-settings",
+      "name": "Staff: Settings",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Settings section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Settings",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"settings\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-announce",
+      "name": "Staff: Announcements",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Announcements section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Announcements",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"announce\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-polls",
+      "name": "Staff: Polls",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Polls section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Polls",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"polls\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-notice",
+      "name": "Staff: Update notice",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Update notice section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Update notice",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"notice\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-tabs",
+      "name": "Staff: Tabs",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Tabs section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Tabs",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"tabs\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-tips",
+      "name": "Staff: Pop-ups",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Pop-ups section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Pop-ups",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"tips\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-features",
+      "name": "Staff: Features",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Features section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Features",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"features\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-catalog",
+      "name": "Staff: New features",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The New features section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: New features",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"catalog\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-library",
+      "name": "Staff: All features",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The All features section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: All features",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"library\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-visitors",
+      "name": "Staff: Viewers",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Viewers section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Viewers",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"visitors\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-mode",
+      "name": "Staff: Site mode",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Site mode section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Site mode",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"mode\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-roles",
+      "name": "Staff: Roles",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Roles section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Roles",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"roles\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-perms",
+      "name": "Staff: Permissions",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Permissions section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Permissions",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"perms\"]",
+          "look": "badge"
+        }
+      ]
+    },
+    {
+      "id": "st-activity",
+      "name": "Staff: Changes",
+      "kind": "button",
+      "where": "Staff console",
+      "about": "The Changes section in the staff console, for staff who have it.",
+      "preview": "/staff",
+      "parts": [
+        {
+          "name": "Staff: Changes",
+          "page": "/staff",
+          "sel": ".sidenav button[data-view=\"activity\"]",
+          "look": "badge"
+        }
+      ]
+    }
+  ]
+}
