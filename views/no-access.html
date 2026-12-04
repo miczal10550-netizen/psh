@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Staff only · PSH</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PSH Bell">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .oops { min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .oops h1 { margin: 0 0 10px; font-size: clamp(28px,5vw,42px); letter-spacing: -.035em; }
+  .oops p { margin: 0 auto 26px; color: var(--ink-2); max-width: 44ch; line-height: 1.65; }
+  .oops .tag { margin-bottom: 18px; display: block; }
+  .sus-box { text-align: left; display: inline-block; margin: 6px 0 14px; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-size: 15.5px; max-width: 460px; }
+  .sus-box p { margin: 4px 0; }
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bell.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body>
+<main class="oops">
+  <div>
+    <span class="tag">staff only</span>
+    <h1 id="title">This page is for staff</h1>
+    <p id="why">Your account does not have access to this page.</p>
+    <p id="wait" style="font-size:14.5px;opacity:.8">If you were just given access, this page opens by itself in a few seconds.</p>
+    <a class="btn btn-primary" href="/">Back to the countdown</a>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/chrome.js"></script>
+<script>
+  /* Say who they are signed in as, and -- if the owner is previewing somebody
+     who cannot open this page -- give them the way back out. */
+  api.get('/api/config').then((c) => {
+    if (!c.user) return;
+    Chrome.previewBar(c.user);
+    $('#why').textContent = c.user.preview
+      ? 'Somebody viewing the site as ' + c.user.preview.label + ' cannot open this page. That is what they would see here.'
+      : 'You are signed in as ' + c.user.displayName + ', and this account does not have access to this page. If you were removed from staff, the rest of the site still works as before.';
+    if (c.user.preview) $('#wait').hidden = true;
+    /* On staff, but suspended for now: until when, how long is left, why and by whom. */
+    const sus = c.user.suspended;
+    if (sus && !c.user.preview) {
+      document.title = 'Suspended · PSH';
+      document.querySelector('.tag').textContent = 'suspended';
+      $('#title').textContent = 'You are suspended from staff';
+      const until = new Date(sus.until);
+      const left = () => { const s = Math.max(0, Math.floor((until - Date.now()) / 1000)); const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return d ? d + (d === 1 ? ' day ' : ' days ') + h + ' h ' + m + ' min' : h ? h + ' h ' + m + ' min ' + x + ' s' : m + ' min ' + x + ' s'; };
+      const box = el('div', { class: 'sus-box' },
+        el('p', {}, el('b', {}, 'Until: '), until.toLocaleString([], { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })),
+        el('p', {}, el('b', {}, 'Time left: '), el('span', { id: 'susleft', text: left() })),
+        el('p', {}, el('b', {}, 'Reason: '), sus.reason || 'No reason was written down.'),
+        sus.by ? el('p', {}, el('b', {}, 'By: '), sus.by) : null,
+        sus.since ? el('p', {}, el('b', {}, 'Since: '), new Date(sus.since).toLocaleString([], { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })) : null);
+      $('#why').textContent = 'Your staff access is paused. Your account and the rest of the site still work. Your roles come back by themselves when the time is up.';
+      $('#why').after(box);
+      $('#wait').textContent = 'This page opens the Staff console by itself when the suspension ends.';
+      setInterval(() => { const n = $('#susleft'); if (n) n.textContent = left(); }, 1000);
+    }
+  }).catch(() => {});
+  /* Given access since (added to staff, a role changed)? The page they wanted opens by itself. */
+  setInterval(() => {
+    if (document.hidden) return;
+    fetch(location.href, { credentials: 'same-origin', cache: 'no-store' }).then((r) => { if (r.status !== 403) location.reload(); }).catch(() => {});
+  }, 4000);
+</script>
+</body>
+</html>

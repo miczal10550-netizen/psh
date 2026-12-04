@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Back shortly · PSH</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PSH Bell">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .site-off { min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .site-off .mark { font-size: clamp(40px, 8vw, 70px); font-weight: 700; letter-spacing: -.05em; margin: 0 0 6px; }
+  .site-off .tag { display: block; margin-bottom: 22px; }
+  .site-off h1 { margin: 0 0 12px; font-size: clamp(20px, 3.5vw, 28px); letter-spacing: -.025em; }
+  .site-off p { margin: 0 auto 26px; color: var(--ink-2); max-width: 46ch; line-height: 1.7; font-size: 15px; }
+  .site-off .bar { width: 160px; height: 3px; background: var(--line); border-radius: 3px; margin: 0 auto 26px; overflow: hidden; }
+  .site-off .bar i { display: block; height: 100%; width: 40%; background: var(--warn); border-radius: 3px; animation: slide 1.8s ease-in-out infinite; }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bell.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body>
+<main class="site-off">
+  <div>
+    <p class="mark" id="mark">PSH</p>
+    <span class="tag">Under construction</span>
+    <h1>Back shortly</h1>
+    <p id="note">The bell schedule is being updated. Check back soon.</p>
+    <div class="bar"><i></i></div>
+    <a class="btn" href="/signin">Staff sign-in</a>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+  api.get('/api/config').then((c) => {
+    if (c.site) {
+      $('#mark').textContent = c.site.schoolName || 'PSH';
+      if (c.site.constructionNote) $('#note').textContent = c.site.constructionNote;
+      if (c.site.mode !== 'construction') location.href = '/';
+    }
+  }).catch(() => {});
+  // Come back on its own once someone flips the switch.
+  setInterval(() => api.get('/api/config').then((c) => { if (c.site && c.site.mode !== 'construction') location.reload(); }).catch(() => {}), 30000);
+</script>
+</body>
+</html>

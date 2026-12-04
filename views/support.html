@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Support · PSH</title>
+<meta name="theme-color" content="#0c0d11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PSH Bell">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/threads.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bell.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body>
+<div id="chrome"></div>
+<main class="wrap thread-layout">
+  <section class="panel list-panel">
+    <div class="panel-head">
+      <h2 id="listtitle">Your tickets</h2>
+      <span class="spacer"></span>
+      <button class="btn-primary" id="newBtn">New ticket</button>
+    </div>
+    <div class="list-scroll" id="list"></div>
+  </section>
+  <section class="panel" id="pane"></section>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/notice.js"></script>
+<script src="/js/chrome.js"></script>
+<script src="/js/thread.js"></script>
+<script src="/js/support.js"></script>
+</body>
+</html>

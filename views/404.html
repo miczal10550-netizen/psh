@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Nothing here · PSH</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PSH Bell">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .oops { min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .oops h1 { margin: 0 0 10px; font-size: clamp(28px,5vw,42px); letter-spacing: -.035em; }
+  .oops p { margin: 0 auto 26px; color: var(--ink-2); max-width: 44ch; line-height: 1.65; }
+  .oops .tag { margin-bottom: 18px; display: block; }
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bell.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body>
+<main class="oops">
+  <div>
+    <span class="tag">404</span>
+    <h1>Nothing here</h1>
+    <p>That page does not exist. It may have moved, or the link may be off by a character.</p>
+    <a class="btn btn-primary" href="/">Back to the countdown</a>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+</body>
+</html>
